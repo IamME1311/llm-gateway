@@ -1,0 +1,6 @@
+# ignore virtual enviroments
+.venv/
+venv/
+
+# ignore __pycache__
+__pycache__/

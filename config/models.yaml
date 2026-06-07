@@ -1,0 +1,25 @@
+# Model registry — edit this file to add/remove models. No code changes needed.
+# Each model name must be a valid LiteLLM model id for its provider.
+# `env_key` is the environment variable that must be set for the provider to be "live".
+# The `mock` provider needs no key and never spends money.
+providers:
+  anthropic:
+    env_key: ANTHROPIC_API_KEY
+    models:
+      - claude-sonnet-4-6
+      - claude-haiku-4-5
+  openai:
+    env_key: OPENAI_API_KEY
+    models:
+      - gpt-4o
+      - gpt-4o-mini
+  gemini:
+    env_key: GEMINI_API_KEY
+    models:
+      - gemini/gemini-1.5-pro
+      - gemini/gemini-1.5-flash
+  mock:
+    env_key: null
+    models:
+      - mock-fast
+      - mock-smart

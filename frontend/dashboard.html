@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM Gateway — Observability</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">▚</span>
+      <h1>LLM&nbsp;GATEWAY <span class="sub">// observability</span></h1>
+    </div>
+    <div class="status">
+      <span id="refresh-note" class="mono">auto-refresh 30s</span>
+      <span id="health-dot" class="dot" title="status"></span>
+    </div>
+  </header>
+
+  <main>
+    <section class="cards">
+      <div class="card">
+        <div class="card-label">TOTAL REQUESTS</div>
+        <div class="card-value" id="stat-requests">—</div>
+      </div>
+      <div class="card">
+        <div class="card-label">TOTAL SPEND</div>
+        <div class="card-value" id="stat-cost">—</div>
+      </div>
+      <div class="card">
+        <div class="card-label">AVG LATENCY</div>
+        <div class="card-value" id="stat-latency">—</div>
+      </div>
+      <div class="card">
+        <div class="card-label">ERROR RATE</div>
+        <div class="card-value" id="stat-errors">—</div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="panel">
+        <h2>Daily cost per provider</h2>
+        <canvas id="chart-cost"></canvas>
+      </div>
+      <div class="panel">
+        <h2>Latency p50 / p95 / p99</h2>
+        <canvas id="chart-latency"></canvas>
+      </div>
+      <div class="panel">
+        <h2>Token usage over time</h2>
+        <canvas id="chart-tokens"></canvas>
+      </div>
+      <div class="panel">
+        <h2>Error rate per provider</h2>
+        <canvas id="chart-errors"></canvas>
+      </div>
+    </section>
+
+    <section class="panel table-panel">
+      <h2>Model comparison</h2>
+      <table id="model-table">
+        <thead>
+          <tr>
+            <th data-key="model">Model</th>
+            <th data-key="calls" class="num">Calls</th>
+            <th data-key="avg_cost" class="num">Avg cost ($)</th>
+            <th data-key="avg_latency" class="num">Avg latency (ms)</th>
+            <th data-key="avg_tokens" class="num">Avg tokens</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <span class="mono">POST /v1/chat/completions · header X-API-Key · OpenAI-compatible</span>
+  </footer>
+
+  <script src="/static/dashboard.js"></script>
+</body>
+</html>
